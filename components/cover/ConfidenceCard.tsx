@@ -2,6 +2,7 @@
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { saveConfidence } from "@/lib/actions/confidence";
 
@@ -36,6 +37,7 @@ export function ConfidenceCard({ phase }: { phase: Phase }) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const { toast } = useToast();
 
   if (skipped && !done) return null;
   if (done) {
@@ -140,8 +142,10 @@ export function ConfidenceCard({ phase }: { phase: Phase }) {
           onClick={() =>
             start(async () => {
               const r = await saveConfidence({ phase, knowsCover: knows!, likelihood: likely! });
-              if (r.ok) setDone(true);
-              else setError(r.error.message);
+              if (r.ok) {
+                toast("Thanks. That helps.");
+                setDone(true);
+              } else setError(r.error.message);
             })
           }
         >

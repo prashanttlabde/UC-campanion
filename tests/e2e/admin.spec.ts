@@ -33,7 +33,7 @@ test("confidence card: answer once, then it is gone", async ({ page }) => {
   await card.getByText("Not sure").click();
   await card.getByText("4", { exact: true }).click();
   await card.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Thanks. That helps.")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("Thanks. That helps.");
   await page.reload();
   await expect(
     page.getByRole("region", { name: /Two quick questions before you start/ }),

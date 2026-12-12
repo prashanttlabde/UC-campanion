@@ -1,0 +1,26 @@
+[
+  {
+    "key": "ac_repair_warranty",
+    "fact": "AC repair pages advertise \"up to 30 days warranty on repairs\".",
+    "appliesTo": ["ac"],
+    "sourceUrl": "https://www.urbancompany.com/ar/hyderabad-ac-repair"
+  },
+  {
+    "key": "ro_parts_warranty",
+    "fact": "Water purifier pages say replaced parts are covered for up to 1 year from the day of service.",
+    "appliesTo": ["water_purifier", "appliance"],
+    "sourceUrl": "https://www.urbancompany.com/ar/delhi-ncr-ro-repair-sector-28-gurgaon"
+  },
+  {
+    "key": "same_professional",
+    "fact": "The FAQ says customers can request the same professional for future services if satisfied.",
+    "appliesTo": ["all"],
+    "sourceUrl": "https://www.urbancompany.com/ar/hyderabad-ac-repair"
+  },
+  {
+    "key": "support_hours",
+    "fact": "Support agents are listed as available 8 a.m. to 10 p.m. daily.",
+    "appliesTo": ["all"],
+    "sourceUrl": "https://www.urbancompany.com/ar/kolkata-ac-service-repair-dum-dum"
+  }
+]

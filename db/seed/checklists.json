@@ -1,0 +1,48 @@
+{
+  "ac": [
+    "Check the AC cools the room within 15–20 minutes.",
+    "Check for water dripping indoors.",
+    "Listen for new rattling or buzzing sounds.",
+    "Check the remote and display respond normally."
+  ],
+  "appliance": [
+    "Run one normal cycle and check it finishes.",
+    "Check for water or oil leaking under the appliance.",
+    "Listen for new loud or grinding sounds.",
+    "Check the appliance doesn't trip the power."
+  ],
+  "water_purifier": [
+    "Check the water flow looks normal.",
+    "Check for drips around pipes and the tank.",
+    "Check the water tastes and smells the way it normally does.",
+    "Check the indicator lights look normal."
+  ],
+  "plumbing": [
+    "Check for drips under the sink or around the repaired joint.",
+    "Run the tap or flush and check the flow is steady.",
+    "Check the wall or floor near the work stays dry.",
+    "Check for any new damp smell."
+  ],
+  "electrical": [
+    "Check the repaired switch, socket or light works every time.",
+    "Check nothing feels hot to touch near the repair.",
+    "Check the MCB doesn't trip when you use the device.",
+    "Check for any burning smell or buzzing."
+  ],
+  "cleaning": [
+    "Walk through each room and check the areas you asked for are done.",
+    "Check surfaces and fittings for new scratches or marks.",
+    "Check nothing was moved or left out of place.",
+    "Check for leftover water or residue."
+  ],
+  "salon": [
+    "Check the result looks the way you asked for.",
+    "Check your skin for redness or irritation over the first days.",
+    "Note anything that feels wrong while it is still fresh."
+  ],
+  "other": [
+    "Check the work you asked for is complete.",
+    "Check for new damage or mess around the work area.",
+    "Note anything that seems wrong while it is still fresh."
+  ]
+}

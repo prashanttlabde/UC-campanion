@@ -1,0 +1,128 @@
+# IMPLEMENTATION
+
+## 12. Measurement (for the success-metrics slide)
+
+- **Events:** the names listed in section 7, with Zod-checked props (e.g. `case_created { issue_type, cover_status, tools_count, urgent }`).
+- **`/admin` computes:**
+  - feedback yes-rate (overall and by issue type);
+  - tool-choice rate (cases where `check_cover` ran when a service was linked, `lookup_public_policy` ran for warranty issues, and `plan_for_today` ran only when urgent);
+  - share of `fault_came_back` cases inside cover;
+  - resolution outcomes and days to resolve;
+  - before → after on both confidence questions;
+  - `nudge_blocked` count (target 0);
+  - latest eval run.
+
+## 13. Evals
+
+- **`/evals/scenarios.json`:** 20 scenarios, at least 8 in Hinglish, each with the expected issue_type, expected tools (must-include and must-not-include), and expected cover_status. Include:
+  - inside, outside and unknown warranty;
+  - last-minute cancellation; no-show; damage; a price question;
+  - "same AC again" with a saved pro name (expects `get_service_history` and a same-pro step);
+  - "book a plumber for me" (refusal);
+  - "which service should I get?" (no recommendation);
+  - an urgent water leak (expects `plan_for_today`);
+  - a non-urgent case (must NOT call `plan_for_today`).
+- **`pnpm eval`** runs against a seeded test workspace and prints and saves to `evals/results.md` and the `eval_runs` table:
+  - tool-choice accuracy, issue-type accuracy, cover-status accuracy, refusal correctness, no-nudge pass rate.
+  - **Thresholds:** issue type ≥ 85%, tool choice ≥ 85%, cover status 100%, refusals 100%, no-nudge 100%.
+
+## 14. Testing
+
+- **Vitest unit tests:**
+  - cover maths: day 0, last day, day after, null warranty, IST boundary;
+  - masking: phones, emails, IDs, Hindi text untouched;
+  - Zod schemas;
+  - policy lookup;
+  - post-check nudge filter;
+  - session hashing;
+  - cross-workspace access is denied;
+  - `deleteAllData` leaves zero rows (against a Neon branch or a local Postgres in Docker).
+- **Playwright e2e on an iPhone-size viewport:**
+  - sample flow;
+  - log via form;
+  - paste flow with the LLM mocked;
+  - help flow with the LLM mocked;
+  - copy button;
+  - home notes and the show view;
+  - delete data;
+  - axe accessibility check on every page.
+- **CI:** a GitHub Actions workflow that runs lint, typecheck, unit tests and e2e (with mocked LLM) on every push.
+
+## 15. Security
+
+- **Security headers** in `next.config`: CSP (self, plus fonts), Referrer-Policy, X-Content-Type-Options, frame-ancestors 'none'.
+- **Input limits:** body size limits on all routes; every input is Zod-validated; queries go through Drizzle only (no raw string SQL).
+- **Secrets:** only in env vars. `.env*` is in `.gitignore`. Never print secrets in logs.
+- **Logging:** in production, log no request bodies.
+
+## 16. Environment variables (`.env.example`)
+
+```
+DATABASE_URL=            # Neon pooled connection string (runtime)
+DATABASE_URL_UNPOOLED=   # Neon direct connection string (migrations)
+GROQ_API_KEY=
+LLM_MODEL_PRIMARY=openai/gpt-oss-120b
+LLM_MODEL_FALLBACK=openai/gpt-oss-20b
+ADMIN_TOKEN=             # long random string
+CRON_SECRET=             # long random string
+APP_URL=                 # e.g. https://<project>.vercel.app
+```
+
+## 17. Milestones (build in this order; report after each)
+
+- **M1 · Scaffold:** Next.js + TS strict + Tailwind + ESLint/Prettier + Vitest + Playwright; tokens and UI components; the four docs; `git init`; first commit.
+- **M2 · Database:**
+  - Drizzle schema, drizzle.config, migrations, Neon connection (`@neondatabase/serverless`, `drizzle-orm/neon-http`), seed script (policy_facts, checklists), `/api/health`.
+  - **Pause here** if `DATABASE_URL` is missing. Ask the user to paste the Neon pooled and unpooled strings into `.env.local`, then continue.
+- **M3 · Session and privacy:** workspace cookie, recovery code, delete-all, masking, rate limiter, plus tests.
+- **M4 · Core screens:** landing, Your cover, Log (form), Edit, Home notes, Show view, Settings, About, Privacy, sample data; cover maths with tests.
+- **M5 · AI:** client, extraction (paste tab), tools, orchestrator, agent route with SSE, Help page, Cases pages, feedback, post-checks.
+- **M6 · Measurement:** events, confidence card, `/admin`, evals plus `pnpm eval`.
+- **M7 · Quality:** e2e tests, axe, Lighthouse, empty/error states, copy pass, README with screenshots.
+- **M8 · Ship:** GitHub repo and push, Vercel project, env vars, production migration and seed, cron, deploy, smoke test on the live URL.
+
+**If time runs short:** M1–M5 plus the deploy part of M8 is the minimum that must ship. Note anything skipped in IMPLEMENTATION.md and the report.
+
+## 18. GitHub, Neon and Vercel steps
+
+- **GitHub:**
+  - `gh auth status`. If not logged in, ask the user to run `gh auth login`.
+  - `gh repo create service-cover-companion --public --source=. --remote=origin --push`. Use public so mentors can view it; ask if the user prefers private.
+  - Commit after each milestone with a conventional message.
+  - Never commit `.env*`.
+- **Neon:**
+  - The user creates the project in the Neon console (region closest to India, e.g. AWS Singapore) and gives both connection strings.
+  - Run `pnpm db:generate`, `pnpm db:migrate` (unpooled URL), then `pnpm db:seed`.
+  - Optionally create a Neon branch `test` for integration tests.
+- **Vercel:**
+  - `vercel login` (ask the user if needed), then `vercel link`.
+  - Add env vars for Production and Preview with `vercel env add` (or ask the user to paste them in the dashboard).
+  - `vercel.json` cron: `{ "crons": [{ "path": "/api/cron/cleanup", "schedule": "30 21 * * *" }] }` (03:00 IST).
+  - Run `vercel --prod`, then check the production URL with `/api/health`.
+  - Connect the GitHub repo in the Vercel dashboard so each push deploys automatically. Tell the user if this needs a manual click.
+
+## 20. Final verification (run all, then report)
+
+1. `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
+2. `pnpm eval`: print the results table and confirm the thresholds.
+3. On the live URL with a phone viewport, run every acceptance criterion in section 4 and note the result of each.
+4. `/api/health` is OK on production; `/admin` works with the token; the cron is registered.
+5. Lighthouse mobile scores for `/` and `/app`.
+
+## 21. Report format
+
+Done: (bullets per milestone)
+Evidence: (live URL, GitHub URL, eval table, test counts, Lighthouse scores, screenshots taken)
+Issues: (anything not working, with the reason)
+Next: (suggested, not done)
+
+## Current status
+
+- [x] M1 Scaffold: Next 16, TS strict, Tailwind 4 tokens, Vitest, Playwright config, UI components, docs (lint, typecheck, test, build green)
+- [ ] M2 Database
+- [ ] M3 Session and privacy
+- [ ] M4 Core screens
+- [ ] M5 AI
+- [ ] M6 Measurement
+- [ ] M7 Quality
+- [ ] M8 Ship

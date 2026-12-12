@@ -10,8 +10,8 @@ export const copy = {
   unknown: "Unknown: check what your booking shows.",
   desktopNote: "Best on a phone. Open this link on mobile for the real feel.",
   builtWith: "Built with an AI coding assistant as part of a fellowship case study.",
-  toastSearch: "Search isn't part of this concept.",
-  toastBooking: "Booking isn't part of this concept.",
+  toastSearch: "Go to My Cover, it is part of the solution.",
+  toastBooking: "Go to My Cover, it is part of the solution.",
   hostPlaceholder: "Part of the host app. Not built in this concept.",
   tabs: { home: "Home", rewards: "Rewards", products: "Products", cover: "My Cover" },
   cover: {

@@ -29,7 +29,7 @@ test("tab bar navigation, aria-current and NEW pill", async ({ page }) => {
 test("host tile shows the concept toast", async ({ page }) => {
   await page.goto("/app");
   await page.getByRole("button", { name: "Salon" }).click();
-  await expect(page.getByRole("status")).toContainText("Booking isn't part of this concept.");
+  await expect(page.getByRole("status")).toContainText("Go to My Cover, it is part of the solution.");
 });
 
 test("old paths redirect permanently", async ({ request }) => {

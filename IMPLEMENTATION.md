@@ -126,7 +126,7 @@ Next: (suggested, not done)
 - [x] M6 Measurement: confidence card (before/after, skippable), /admin (token cookie, aggregates only, free-tier usage card, latest eval), cron cleanup route, 20 eval scenarios (11 Hinglish) and `pnpm eval` (flags --mock, --planner-only, --force). Latest full live eval (2026-12-12) PASSED: issue type 100%, tool choice 100% after guardrails (raw planner 90%), cover 100%, refusal 100%, no-nudge 100%, 0 rules-mode cases. See evals/results.md.
   - Eval history: runs 1 and 2 were recorded NOT PASSED because scenarios 16-20 fell to rules mode. Real cause: the eval's single workspace hit the per-workspace cap AI_CASES_PER_WORKSPACE_PER_DAY=15 (the cap worked as designed); the harness now lifts that cap. An earlier note blamed Groq counting reserved tokens against TPM; that was unproven. The reserved-token accounting and rolling window were still added as a conservative safeguard (migration 0002) but no Groq 429 was observed in these runs.
   - Caveat: in the passing run, scenarios 1-15 were served from the 7-day llm_cache (real model outputs from the previous run with the same prompt version, 0 new tokens); scenarios 16-20 were fresh live calls.
-- [ ] M7 Quality
+- [x] M7 Quality (axe clean on all pages and the open sheet; Lighthouse mobile: / perf 100 a11y 100, /app/cover perf 85 a11y 100; 17 e2e pass; screenshots in docs/screenshots; brand search clean: company name only in copy.ts for banner, About, notice and source lines; copy pass partial: many UI strings are still inline in components rather than lib/copy.ts)
 - [ ] M8 Ship
 
 ## Change: Groq free tier only

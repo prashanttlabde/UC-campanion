@@ -3,7 +3,7 @@ export const tokens = {
   color: {
     ink: "#14213D",
     body: "#3B4558",
-    muted: "#6B7380",
+    muted: "#566070",
     border: "#E3E6EB",
     page: "#FFFFFF",
     surface: "#F6F7F9",

@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Service Cover Companion
 
-## Getting Started
+Independent fellowship case study. Not affiliated with Urban Company.
 
-First, run the development server:
+A mobile-first web app that helps a customer keep their own record of home-service bookings: what was done, who did it, how long the warranty runs, and what to say if the same problem comes back. It is shown as a "My Cover" tab inside a fictional host app ("HomeServe (concept)").
 
+It does not book services, contact anyone, scrape any site or recommend anything the customer did not raise. It works only from what the customer types and four public policy facts seeded in the database.
+
+| Cover | Help result | Case |
+| --- | --- | --- |
+| ![Cover](docs/screenshots/cover-sample.png) | ![Help result](docs/screenshots/help-result.png) | ![Case](docs/screenshots/case.png) |
+
+More: `docs/screenshots/` (log paste tab, notes, show view, help loading, settings).
+
+## Stack
+Next.js 16 (App Router), React 19, TypeScript strict, Tailwind 4, Zod, Drizzle on Neon Postgres, Groq free tier for the AI (rules mode always works).
+
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+export PATH=~/.local/bin:$PATH
+pnpm install
+cp .env.example .env.local     # fill in DATABASE_URL, DATABASE_URL_UNPOOLED, GROQ_API_KEY, ADMIN_TOKEN, CRON_SECRET, RECOVERY_PEPPER
+pnpm db:migrate && pnpm db:seed
 pnpm dev
-# or
-bun dev
 ```
+`LLM_MODE=live|mock|off`. CI and e2e use `mock`; `off` runs rules mode only.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Checks
+`pnpm lint`, `pnpm typecheck`, `pnpm test` (unit + integration on a Neon test branch), `pnpm test:e2e` (Playwright, includes axe accessibility), `pnpm eval` (live Groq, at most once a day).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docs
+`PRD.md`, `ARCHITECTURE.md`, `UI_SPEC.md`, `IMPLEMENTATION.md`, `evals/results.md`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Privacy and AI
+No name, phone, email, address or booking ID is collected; numbers and emails are masked before storage and before any model call. Answers are AI-generated and can be wrong: check your booking.

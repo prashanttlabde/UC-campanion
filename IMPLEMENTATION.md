@@ -121,7 +121,7 @@ Next: (suggested, not done)
 - [x] M1 Scaffold: Next 16, TS strict, Tailwind 4 tokens, Vitest, Playwright config, UI components, docs (lint, typecheck, test, build green)
 - [~] M2 Database: schema, migration SQL generated, seed, health route written. BLOCKED on Neon: needs DATABASE_URL and DATABASE_URL_UNPOOLED in .env.local, then run pnpm db:migrate and pnpm db:seed
 - [ ] M3 Session and privacy
-- [ ] M4 Core screens
+- [ ] M4 Core screens (build with the UI_SPEC.md routes and design from the start: /app/cover/*, host shell, new tokens)
 - [ ] M5 AI
 - [ ] M6 Measurement
 - [ ] M7 Quality

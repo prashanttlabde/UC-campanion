@@ -37,3 +37,6 @@
 - Update IMPLEMENTATION.md (Current status) after each milestone.
 - Next.js here is v16: read node_modules/next/dist/docs before using unfamiliar APIs.
 - Run pnpm via: export PATH=~/.local/bin:$PATH
+
+## UI layer
+- UI_SPEC.md overrides routes and visual design: screens live under /app/cover/*, inside a fictional host shell. Follow it for all UI work.

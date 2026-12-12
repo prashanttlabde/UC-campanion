@@ -119,7 +119,7 @@ Next: (suggested, not done)
 ## Current status
 
 - [x] M1 Scaffold: Next 16, TS strict, Tailwind 4 tokens, Vitest, Playwright config, UI components, docs (lint, typecheck, test, build green)
-- [~] M2 Database: schema, migration SQL generated, seed, health route written. BLOCKED on Neon: needs DATABASE_URL and DATABASE_URL_UNPOOLED in .env.local, then run pnpm db:migrate and pnpm db:seed
+- [x] M2 Database: Neon linked (project morning-snow-18454706, branch production, ap-southeast-1), migrations 0000 and 0001 applied, seed done, /api/health returns db up
 - [ ] M3 Session and privacy
 - [ ] M4 Core screens (build with the UI_SPEC.md routes and design from the start: /app/cover/*, host shell, new tokens)
 - [ ] M5 AI

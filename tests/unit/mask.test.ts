@@ -72,6 +72,10 @@ describe("maskText: things that must stay", () => {
   it("keeps a date next to a short number from looking like a phone", () => {
     expect(maskText("2026-12-12 10 30 15")).toBe("2026-12-12 10 30 15");
   });
+  it("keeps dd-mm-yyyy dates and times next to numbers", () => {
+    const s = "Booked 02-12-2026 10 30 am, 15/12/26 done";
+    expect(maskText(s)).toBe(s);
+  });
   it("handles empty strings", () => {
     expect(maskText("")).toBe("");
   });

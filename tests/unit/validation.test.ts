@@ -19,25 +19,41 @@ describe("ServiceInputSchema", () => {
     expect(ServiceInputSchema.safeParse({ ...base, warrantyDays: null }).success).toBe(true);
   });
   it("rejects future dates and dates over 2 years back", () => {
-    expect(ServiceInputSchema.safeParse({ ...base, serviceDate: addDays(istToday(), 1) }).success).toBe(false);
-    expect(ServiceInputSchema.safeParse({ ...base, serviceDate: addDays(istToday(), -731) }).success).toBe(false);
-    expect(ServiceInputSchema.safeParse({ ...base, serviceDate: addDays(istToday(), -730) }).success).toBe(true);
+    expect(
+      ServiceInputSchema.safeParse({ ...base, serviceDate: addDays(istToday(), 1) }).success,
+    ).toBe(false);
+    expect(
+      ServiceInputSchema.safeParse({ ...base, serviceDate: addDays(istToday(), -731) }).success,
+    ).toBe(false);
+    expect(
+      ServiceInputSchema.safeParse({ ...base, serviceDate: addDays(istToday(), -730) }).success,
+    ).toBe(true);
   });
   it("rejects bad dates", () => {
-    expect(ServiceInputSchema.safeParse({ ...base, serviceDate: "2026-02-31" }).success).toBe(false);
+    expect(ServiceInputSchema.safeParse({ ...base, serviceDate: "2026-02-31" }).success).toBe(
+      false,
+    );
     expect(ServiceInputSchema.safeParse({ ...base, serviceDate: "yesterday" }).success).toBe(false);
   });
   it("enforces length limits", () => {
-    expect(ServiceInputSchema.safeParse({ ...base, workDone: "x".repeat(501) }).success).toBe(false);
+    expect(ServiceInputSchema.safeParse({ ...base, workDone: "x".repeat(501) }).success).toBe(
+      false,
+    );
     expect(ServiceInputSchema.safeParse({ ...base, parts: "x".repeat(201) }).success).toBe(false);
-    expect(ServiceInputSchema.safeParse({ ...base, applianceLabel: "x".repeat(41) }).success).toBe(false);
+    expect(ServiceInputSchema.safeParse({ ...base, applianceLabel: "x".repeat(41) }).success).toBe(
+      false,
+    );
   });
   it("pro first name: letters only, max 30, blank allowed", () => {
     expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "Ramesh" }).success).toBe(true);
     expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "" }).success).toBe(true);
     expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "Ramesh9" }).success).toBe(false);
-    expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "Ram Kumar" }).success).toBe(false);
-    expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "a".repeat(31) }).success).toBe(false);
+    expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "Ram Kumar" }).success).toBe(
+      false,
+    );
+    expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "a".repeat(31) }).success).toBe(
+      false,
+    );
     expect(ServiceInputSchema.safeParse({ ...base, proFirstName: "रमेश" }).success).toBe(true);
   });
   it("needs an appliance or area", () => {
@@ -57,7 +73,9 @@ describe("other schemas", () => {
   it("notes max 300", () => {
     const id = "123e4567-e89b-42d3-a456-426614174000";
     expect(NoteInputSchema.safeParse({ applianceId: id, body: "ok" }).success).toBe(true);
-    expect(NoteInputSchema.safeParse({ applianceId: id, body: "x".repeat(301) }).success).toBe(false);
+    expect(NoteInputSchema.safeParse({ applianceId: id, body: "x".repeat(301) }).success).toBe(
+      false,
+    );
     expect(NoteInputSchema.safeParse({ applianceId: id, body: "  " }).success).toBe(false);
   });
   it("restore code bounds", () => {

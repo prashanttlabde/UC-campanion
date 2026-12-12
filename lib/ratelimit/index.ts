@@ -14,7 +14,9 @@ export function clientIp(headers: Headers): string {
 }
 
 export function rateLimitKey(ip: string, route: string, workspaceId?: string | null): string {
-  return createHash("sha256").update(`${ip}|${route}|${workspaceId ?? ""}`).digest("hex");
+  return createHash("sha256")
+    .update(`${ip}|${route}|${workspaceId ?? ""}`)
+    .digest("hex");
 }
 
 export type RateLimitResult = { ok: boolean; remaining: number; retryAfterSeconds: number };

@@ -17,7 +17,10 @@ import {
 } from "drizzle-orm/pg-core";
 import { EVENT_NAMES, FEEDBACK_REASONS } from "@/lib/validation/enums";
 
-const id = () => uuid("id").primaryKey().default(sql`gen_random_uuid()`);
+const id = () =>
+  uuid("id")
+    .primaryKey()
+    .default(sql`gen_random_uuid()`);
 const ts = (name: string) => timestamp(name, { withTimezone: true }).notNull().defaultNow();
 const workspaceRef = () =>
   uuid("workspace_id")
@@ -90,10 +93,19 @@ export const cases = pgTable(
     nextSteps: jsonb("next_steps").notNull(),
     caseSummary: text("case_summary").notNull(),
     sources: jsonb("sources").notNull(),
-    toolsPlanned: text("tools_planned").array().notNull().default(sql`'{}'::text[]`),
-    toolOverrides: text("tool_overrides").array().notNull().default(sql`'{}'::text[]`),
+    toolsPlanned: text("tools_planned")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    toolOverrides: text("tool_overrides")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     mode: text("mode").notNull().default("llm"), // llm | rules
-    toolsCalled: text("tools_called").array().notNull().default(sql`'{}'::text[]`),
+    toolsCalled: text("tools_called")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     model: text("model").notNull(),
     promptVersion: text("prompt_version").notNull().default("v1"),
     latencyMs: integer("latency_ms").notNull(),
@@ -123,7 +135,9 @@ export const events = pgTable(
     // detaches (nulls) its events rather than keeping an identifying link.
     workspaceId: uuid("workspace_id").references(() => workspaces.id, { onDelete: "set null" }),
     name: eventNameEnum("name").notNull(),
-    props: jsonb("props").notNull().default(sql`'{}'::jsonb`),
+    props: jsonb("props")
+      .notNull()
+      .default(sql`'{}'::jsonb`),
     createdAt: ts("created_at"),
   },
   (t) => [index("events_name_created_idx").on(t.name, t.createdAt)],

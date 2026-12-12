@@ -9,7 +9,10 @@ import { IdSchema, NoteInputSchema } from "@/lib/validation/service";
 
 const MAX_NOTES_PER_APPLIANCE = 30;
 
-export async function addHomeNote(input: { applianceId: string; body: string }): Promise<Result<{ id: string }>> {
+export async function addHomeNote(input: {
+  applianceId: string;
+  body: string;
+}): Promise<Result<{ id: string }>> {
   const parsed = NoteInputSchema.safeParse(input);
   if (!parsed.success) return fail("invalid", parsed.error.issues[0]?.message ?? "Check the note.");
   const ws = await getWorkspace();
@@ -28,7 +31,8 @@ export async function addHomeNote(input: { applianceId: string; body: string }):
 export async function deleteHomeNote(id: string): Promise<Result<{ deleted: true }>> {
   if (!IdSchema.safeParse(id).success) return fail("invalid", "We couldn't find that note.");
   const ws = await getWorkspace();
-  if (!ws || !(await deleteNoteRow(ws.id, id))) return fail("not_found", "We couldn't find that note.");
+  if (!ws || !(await deleteNoteRow(ws.id, id)))
+    return fail("not_found", "We couldn't find that note.");
   revalidatePath("/app/cover/notes", "layout");
   return ok({ deleted: true });
 }

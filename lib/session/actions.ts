@@ -35,9 +35,12 @@ export async function createRecoveryCode(): Promise<Result<{ code: string }>> {
 }
 
 /** Opens an existing workspace on this device. The previous device's cookie stops working. */
-export async function restoreWithCode(input: { code: string }): Promise<Result<{ restored: true }>> {
+export async function restoreWithCode(input: {
+  code: string;
+}): Promise<Result<{ restored: true }>> {
   const parsed = RestoreCodeSchema.safeParse(input);
-  if (!parsed.success) return fail("invalid", parsed.error.issues[0]?.message ?? "Check your code.");
+  if (!parsed.success)
+    return fail("invalid", parsed.error.issues[0]?.message ?? "Check your code.");
 
   const limited = await rateLimit({
     ip: clientIp(await headers()),
@@ -51,7 +54,8 @@ export async function restoreWithCode(input: { code: string }): Promise<Result<{
 
   const code = normalizeCode(parsed.data.code);
   const found = code ? await findWorkspaceByRecoveryHash(hashCode(code, pepper())) : null;
-  if (!found) return fail("not_found", "We couldn't find that code. Check the 4 words and try again.");
+  if (!found)
+    return fail("not_found", "We couldn't find that code. Check the 4 words and try again.");
 
   const token = newToken();
   await rotateToken(found.id, hashToken(token));
@@ -61,7 +65,9 @@ export async function restoreWithCode(input: { code: string }): Promise<Result<{
 }
 
 /** Deletes every row for this workspace and clears the cookie. */
-export async function deleteAllData(input: { confirm: string }): Promise<Result<{ deleted: true }>> {
+export async function deleteAllData(input: {
+  confirm: string;
+}): Promise<Result<{ deleted: true }>> {
   const parsed = DeleteConfirmSchema.safeParse(input);
   if (!parsed.success) return fail("invalid", "Type DELETE to confirm.");
   const ws = await getWorkspace();

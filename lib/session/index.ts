@@ -7,13 +7,7 @@ import {
   touchWorkspace,
 } from "@/lib/db/queries/workspaces";
 import { logEvent } from "@/lib/events";
-import {
-  SESSION_COOKIE,
-  SESSION_MAX_AGE_SECONDS,
-  hashToken,
-  newToken,
-  shouldTouch,
-} from "./token";
+import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, hashToken, newToken, shouldTouch } from "./token";
 
 export type Workspace = { id: string };
 

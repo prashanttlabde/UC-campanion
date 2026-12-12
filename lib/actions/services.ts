@@ -59,7 +59,8 @@ export async function createService(input: ServiceInput): Promise<Result<{ id: s
     return fail("limit", "You've reached the limit for this concept. Delete one to add another.");
   }
   const applianceId = await resolveAppliance(ws.id, parsed.data);
-  if (!applianceId) return fail("appliance", "We couldn't use that appliance or area. Try another name.");
+  if (!applianceId)
+    return fail("appliance", "We couldn't use that appliance or area. Try another name.");
   const row = await insertService({
     workspaceId: ws.id,
     applianceId,
@@ -76,14 +77,18 @@ export async function createService(input: ServiceInput): Promise<Result<{ id: s
   return ok({ id: row.id });
 }
 
-export async function updateService(id: string, input: ServiceInput): Promise<Result<{ id: string }>> {
+export async function updateService(
+  id: string,
+  input: ServiceInput,
+): Promise<Result<{ id: string }>> {
   if (!IdSchema.safeParse(id).success) return fail("invalid", "We couldn't find that service.");
   const parsed = ServiceInputSchema.safeParse(input);
   if (!parsed.success) return fail("invalid", parsed.error.issues[0]?.message ?? "Check the form.");
   const ws = await getWorkspace();
   if (!ws) return fail("not_found", "We couldn't find that service.");
   const applianceId = await resolveAppliance(ws.id, parsed.data);
-  if (!applianceId) return fail("appliance", "We couldn't use that appliance or area. Try another name.");
+  if (!applianceId)
+    return fail("appliance", "We couldn't use that appliance or area. Try another name.");
   const row = await updateServiceRow(ws.id, id, { applianceId, ...columns(parsed.data) });
   if (!row) return fail("not_found", "We couldn't find that service.");
   revalidatePath("/app", "layout");
@@ -93,7 +98,8 @@ export async function updateService(id: string, input: ServiceInput): Promise<Re
 export async function deleteService(id: string): Promise<Result<{ deleted: true }>> {
   if (!IdSchema.safeParse(id).success) return fail("invalid", "We couldn't find that service.");
   const ws = await getWorkspace();
-  if (!ws || !(await getServiceById(ws.id, id))) return fail("not_found", "We couldn't find that service.");
+  if (!ws || !(await getServiceById(ws.id, id)))
+    return fail("not_found", "We couldn't find that service.");
   await deleteServiceRow(ws.id, id);
   revalidatePath("/app", "layout");
   return ok({ deleted: true });

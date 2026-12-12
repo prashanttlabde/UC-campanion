@@ -100,7 +100,10 @@ describe.skipIf(!hasDb)("workspace isolation and deletion (Neon test branch)", (
       [s.events, s.events.workspaceId],
     ] as const;
     for (const [table, col] of tables) {
-      const rows = await db().select({ n: sql<number>`count(*)::int` }).from(table).where(eq(col, id));
+      const rows = await db()
+        .select({ n: sql<number>`count(*)::int` })
+        .from(table)
+        .where(eq(col, id));
       expect(rows[0].n, String(table)).toBe(0);
     }
     // another workspace is untouched

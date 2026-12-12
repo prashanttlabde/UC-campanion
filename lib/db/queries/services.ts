@@ -75,3 +75,12 @@ export async function findSampleService(workspaceId: string) {
     .where(and(eq(services.workspaceId, workspaceId), eq(services.isSample, true)));
   return row ?? null;
 }
+
+export async function getServiceWithApplianceById(workspaceId: string, id: string) {
+  const [row] = await db()
+    .select({ s: services, label: appliances.label })
+    .from(services)
+    .leftJoin(appliances, eq(services.applianceId, appliances.id))
+    .where(and(eq(services.id, id), eq(services.workspaceId, workspaceId)));
+  return row ? ({ ...row.s, applianceLabel: row.label } as ServiceWithAppliance) : null;
+}

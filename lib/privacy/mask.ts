@@ -29,7 +29,8 @@ const MIXED_TOKEN = /\b(?=(?:[A-Za-z]*\d){3})(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]
 const PHONE_LIKE = /(?<![\d])(?:\+\d{1,3}[ -]?)?(?:\d[ -]?){9,}\d(?![\d])/g;
 const LONG_DIGITS = /\d{6,}/g;
 
-const ISO_DATE = /\b\d{4}-\d{2}-\d{2}\b/g;
+// ISO dates and dd-mm-yyyy / dd/mm/yy dates, protected so they never read as phone numbers
+const ISO_DATE = /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})\b/g;
 
 export function maskText(input: string): string {
   if (!input) return input;

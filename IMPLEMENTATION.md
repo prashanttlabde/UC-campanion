@@ -122,7 +122,7 @@ Next: (suggested, not done)
 - [x] M2 Database: Neon linked (project morning-snow-18454706, branch production, ap-southeast-1), migrations 0000 and 0001 applied, seed done, /api/health returns db up
 - [x] M3 Session and privacy: masking, session cookie (hash only), recovery code (scrypt + pepper), delete-all, Postgres rate limiter, origin check, events logger. 46 tests green (7 integration on the Neon `test` branch via .env.test.local). Notes: workspace is created lazily on first write (cookies cannot be set during page render), and opening with a recovery code rotates the cookie so the previous device is signed out
 - [x] M4 Core screens: host shell (Home, Rewards, Products), My Cover (cards, status block, continuity, first-week checks, policy line), Log + Edit form, Home notes + Show view, Settings (recovery, restore, delete-all), Landing, About, Privacy, sample data, old-path redirects. 58 unit+integration tests and 5 e2e tests green. Not yet: Paste tab (M5, needs /api/extract), Help and Cases (M5 stubs), confidence card (M6)
-- [ ] M5 AI
+- [x] M5 AI: Groq client (fetch, OpenAI-compatible), budget guard, fallback ladder, llm_cache, rules mode, planner (20b) -> tools in code with guardrail overrides -> writer (120b) -> post-checks, extraction (regex first), /api/agent (SSE), /api/extract, /api/feedback, Help, Cases, Paste tab. Sample flow runs in `sample` mode with 0 live tokens (deterministic path, not a seed-time cache, because the writer input contains today's day count). 148 unit+integration tests and 11 e2e tests green (LLM_MODE=mock).
 - [ ] M6 Measurement
 - [ ] M7 Quality
 - [ ] M8 Ship
@@ -130,5 +130,8 @@ Next: (suggested, not done)
 ## Change: Groq free tier only
 - Status: schema (`llm_usage`, `llm_cache`, new `cases` columns, migration 0001), `lib/ai/limits.ts`, `.env.example` and docs done. Planner/writer pipeline, budget guard, rules mode, cache and the admin usage card are built in M5/M6.
 - Nothing in `lib/ai`, `/api/agent`, `/api/extract` or `/evals` existed yet, so nothing needed rework.
-- Measured tokens per case / per extraction: _to fill after live runs_ (targets: case <= 3,500 average, no request over 2,500; extraction input <= 700, output <= 150).
+- Measured live (2026-12-12, 5 cases): average 1,148 to 1,214 tokens per case (about 410 in + 60-90 out on gpt-oss-20b, about 420-525 in + 170-275 out on gpt-oss-120b); largest average request 795 (limit 2,500). Extraction: 0 tokens when regex finds everything, about 370 tokens when the 20b model fills gaps (average 246 over 3 pastes). Output caps were raised from the spec (planner 300, writer 650, extract 220) because gpt-oss reasoning tokens count against max_completion_tokens; real output stayed far below them.
+- Prompt version is v2 (v2 fixed: first-person summaries, readable dates).
+- Live findings fixed: phone-number stripping was deleting ISO dates; regex work-done captured the whole line.
+- Scripts: `scripts/live-check.ts` (manual, uses real tokens; run with NODE_OPTIONS=--conditions=react-server). Scripts that import server-only modules need that condition.
 - Eval policy: CI never calls Groq (`LLM_MODE=mock`). `pnpm eval` is manual, throttled to 70% of TPM, stops below the daily reserve, at most one full live run a day and never in the hour before user tests. `pnpm eval --planner-only` checks tool choice with the 20b planner only.

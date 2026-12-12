@@ -14,7 +14,10 @@ export async function findWorkspaceByTokenHash(tokenHash: string) {
 }
 
 export async function touchWorkspace(id: string) {
-  await db().update(workspaces).set({ lastSeenAt: sql`now()` }).where(eq(workspaces.id, id));
+  await db()
+    .update(workspaces)
+    .set({ lastSeenAt: sql`now()` })
+    .where(eq(workspaces.id, id));
 }
 
 export async function setRecoveryHash(id: string, recoveryHash: string) {

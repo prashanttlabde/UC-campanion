@@ -25,7 +25,10 @@ export async function findApplianceByLabel(workspaceId: string, label: string) {
     .select()
     .from(appliances)
     .where(
-      and(eq(appliances.workspaceId, workspaceId), sql`lower(${appliances.label}) = lower(${label})`),
+      and(
+        eq(appliances.workspaceId, workspaceId),
+        sql`lower(${appliances.label}) = lower(${label})`,
+      ),
     );
   return row ?? null;
 }

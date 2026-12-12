@@ -8,16 +8,18 @@ export function Field({
   htmlFor,
   hint,
   error,
+  highlight,
   children,
 }: {
   label: string;
   htmlFor: string;
   hint?: string;
   error?: string;
+  highlight?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div className={cn("space-y-1.5", highlight && "-m-2 rounded-xl bg-primary-soft p-2")}>
       <label htmlFor={htmlFor} className="block text-base font-semibold text-ink">
         {label}
       </label>

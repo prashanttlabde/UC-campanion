@@ -55,3 +55,12 @@ export const EVENT_NAMES = [
   "nudge_blocked",
 ] as const;
 export const RESOLUTIONS = ["yes", "partly", "no"] as const;
+
+export const ISSUE_LABELS: Record<(typeof ISSUE_TYPES)[number], string> = {
+  cancellation_or_no_show: "Cancellation or no-show",
+  incomplete_or_poor_work: "Incomplete or poor work",
+  fault_came_back: "Fault came back",
+  damage: "Damage",
+  charge_or_price_question: "Charge or price question",
+  other: "Something else",
+};

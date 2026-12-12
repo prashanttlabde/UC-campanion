@@ -16,6 +16,10 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/api/agent": ["./lib/ai/prompts/**/*.md"],
+    "/api/extract": ["./lib/ai/prompts/**/*.md"],
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  LAST_SEEN_REFRESH_MS,
-  hashToken,
-  newToken,
-  shouldTouch,
-} from "@/lib/session/token";
+import { LAST_SEEN_REFRESH_MS, hashToken, newToken, shouldTouch } from "@/lib/session/token";
 import { CODE_WORDS, generateCode, hashCode, normalizeCode } from "@/lib/session/recovery";
 import { WORDS } from "@/lib/session/wordlist";
 import { windowStartFor, rateLimitKey } from "@/lib/ratelimit";

@@ -1,7 +1,11 @@
 import "server-only";
 import { computeCover, type CoverResult } from "./index";
 import { listChecklists } from "@/lib/db/queries/checklists";
-import { listActivePolicyFacts, factsForCategory, type PolicyFact } from "@/lib/db/queries/policyFacts";
+import {
+  listActivePolicyFacts,
+  factsForCategory,
+  type PolicyFact,
+} from "@/lib/db/queries/policyFacts";
 import { listServices, type ServiceWithAppliance } from "@/lib/db/queries/services";
 
 export type CoverCardData = {

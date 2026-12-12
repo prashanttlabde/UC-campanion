@@ -3,22 +3,32 @@
 @theme {
   --color-ink: #14213d;
   --color-body: #3b4558;
-  --color-surface: #f7f6f2;
-  --color-card: #fdfdfb;
-  --color-line: #cdd5e0;
+  --color-muted: #6b7380;
+  --color-line: #e3e6eb;
+  --color-page: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-card: #ffffff;
   --color-primary: #1f5fae;
   --color-primary-dark: #174a89;
+  --color-primary-soft: #e8f0fa;
   --color-attention: #a9461a;
-  --color-success: #1b6b3a;
-  --radius-card: 14px;
+  --color-attention-soft: #fbefe8;
+  --color-success: #14213d;
+  --color-host-from: #22324f;
+  --color-host-to: #2e4a73;
+  --radius-card: 16px;
+  --radius-tile: 14px;
+  --radius-tabbar: 24px;
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 html {
   background: var(--color-surface);
   color: var(--color-body);
   font-size: 16px;
+  line-height: 1.5;
 }
 
 body {
@@ -34,7 +44,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -47,8 +57,36 @@ h3 {
   animation: pulse-soft 1.4s ease-in-out infinite;
 }
 
+@keyframes flash-in {
+  from {
+    background-color: var(--color-primary-soft);
+  }
+}
+.flash {
+  animation: flash-in 1.8s ease-out;
+}
+
+dialog[open] {
+  animation: sheet-in 180ms ease-out;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .skeleton {
+  .skeleton,
+  .flash {
     animation: none;
+  }
+  dialog[open] {
+    animation: fade-in 150ms ease-out;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
   }
 }

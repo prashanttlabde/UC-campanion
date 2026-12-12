@@ -121,7 +121,7 @@ Next: (suggested, not done)
 - [x] M1 Scaffold: Next 16, TS strict, Tailwind 4 tokens, Vitest, Playwright config, UI components, docs (lint, typecheck, test, build green)
 - [x] M2 Database: Neon linked (project morning-snow-18454706, branch production, ap-southeast-1), migrations 0000 and 0001 applied, seed done, /api/health returns db up
 - [x] M3 Session and privacy: masking, session cookie (hash only), recovery code (scrypt + pepper), delete-all, Postgres rate limiter, origin check, events logger. 46 tests green (7 integration on the Neon `test` branch via .env.test.local). Notes: workspace is created lazily on first write (cookies cannot be set during page render), and opening with a recovery code rotates the cookie so the previous device is signed out
-- [ ] M4 Core screens (build with the UI_SPEC.md routes and design from the start: /app/cover/*, host shell, new tokens)
+- [x] M4 Core screens: host shell (Home, Rewards, Products), My Cover (cards, status block, continuity, first-week checks, policy line), Log + Edit form, Home notes + Show view, Settings (recovery, restore, delete-all), Landing, About, Privacy, sample data, old-path redirects. 58 unit+integration tests and 5 e2e tests green. Not yet: Paste tab (M5, needs /api/extract), Help and Cases (M5 stubs), confidence card (M6)
 - [ ] M5 AI
 - [ ] M6 Measurement
 - [ ] M7 Quality

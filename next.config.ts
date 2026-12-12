@@ -24,6 +24,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    const map: Array<[string, string]> = [
+      ["/app/log", "/app/cover/log"],
+      ["/app/home", "/app/cover/notes"],
+      ["/app/home/:applianceId", "/app/cover/notes/:applianceId"],
+      ["/app/home/:applianceId/show", "/app/cover/notes/:applianceId/show"],
+      ["/app/help", "/app/cover/help"],
+      ["/app/cases", "/app/cover/cases"],
+      ["/app/cases/:id", "/app/cover/cases/:id"],
+      ["/app/settings", "/app/cover/settings"],
+      ["/app/services/:id/edit", "/app/cover/services/:id/edit"],
+    ];
+    return map.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [
       {

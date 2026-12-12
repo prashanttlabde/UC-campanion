@@ -148,3 +148,34 @@ Rate limits are per IP hash plus workspace. A limit hit returns a friendly 429 m
   - Log `tools_called`, model and latency on the case row.
 - **Extraction** (`lib/ai/extract.ts`): masked pasted text → `DraftServiceSchema`. Fields it can't find stay empty; it never guesses warranty days.
 - **Prompts** live as `.md` files under `lib/ai/prompts/`, versioned with a `PROMPT_VERSION` constant that is stored on each case.
+
+## AI layer on the free tier (replaces the multi-turn tool loop above)
+```
+masked text ─► budget.ts ─► Planner (gpt-oss-20b, in<=900, out<=200, JSON)
+                              │ { issue_type, confidence, tools[], refuse, refuse_reason }
+                              ▼
+                 Tools in code (0 tokens) + guardrail overrides
+                 check_cover · get_service_history · lookup_public_policy · plan_for_today
+                              │ tools_planned / tools_called / tool_override logged
+                              ▼
+                 budget.ts ─► Writer (gpt-oss-120b, in<=1800, out<=450, JSON)
+                              │ { next_steps[3-5], same_pro_step?, case_summary<=120w }
+                              ▼
+                 post-checks (no-nudge, URLs, phones) ─► case saved
+Fallback ladder per call: primary ─► other gpt-oss model (429/5xx) ─► rules mode
+Rules mode: lib/ai/rules/keywords.ts + templates.ts, case.mode = 'rules'
+```
+- Guardrails: force `check_cover` when a service is linked; drop `plan_for_today` unless urgent; force `lookup_public_policy` for `fault_came_back` and `damage`.
+- Always `reasoning_effort: "low"` and a `max_completion_tokens` cap. Read `retry-after` and `x-ratelimit-*` headers.
+- `lib/ai/limits.ts` holds the limits (env-overridable). `lib/ai/budget.ts` skips a model at 85% of TPM or 90% of TPD, records real `usage`.
+- Extraction: regex first (dates, warranty days, amount, category); LLM (20b, in<=700, out<=150) only for empty fields and text of 40+ chars.
+- Cache: `llm_cache` (7-day TTL) keyed by sha256(model + prompt version + masked input); sample flow precomputed at seed time.
+- `LLM_MODE`: `live`, `mock` (fixtures; used by CI), `off` (rules only).
+
+### Added tables
+| Table | Columns |
+|---|---|
+| `llm_usage` | id, model, minute_bucket, day_bucket (IST date), tokens_in, tokens_out, requests, mode; unique (model, minute_bucket) |
+| `llm_cache` | key (pk), value jsonb, created_at |
+
+`cases` also gains `tools_planned text[]`, `tool_overrides text[]` and `mode ('llm' | 'rules')`, needed to log what the planner chose, where code overrode it, and which path produced the case.

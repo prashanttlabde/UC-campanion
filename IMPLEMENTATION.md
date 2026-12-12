@@ -126,3 +126,9 @@ Next: (suggested, not done)
 - [ ] M6 Measurement
 - [ ] M7 Quality
 - [ ] M8 Ship
+
+## Change: Groq free tier only
+- Status: schema (`llm_usage`, `llm_cache`, new `cases` columns, migration 0001), `lib/ai/limits.ts`, `.env.example` and docs done. Planner/writer pipeline, budget guard, rules mode, cache and the admin usage card are built in M5/M6.
+- Nothing in `lib/ai`, `/api/agent`, `/api/extract` or `/evals` existed yet, so nothing needed rework.
+- Measured tokens per case / per extraction: _to fill after live runs_ (targets: case <= 3,500 average, no request over 2,500; extraction input <= 700, output <= 150).
+- Eval policy: CI never calls Groq (`LLM_MODE=mock`). `pnpm eval` is manual, throttled to 70% of TPM, stops below the daily reserve, at most one full live run a day and never in the hour before user tests. `pnpm eval --planner-only` checks tool choice with the 20b planner only.

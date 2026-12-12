@@ -40,3 +40,11 @@
 
 ## UI layer
 - UI_SPEC.md overrides routes and visual design: screens live under /app/cover/*, inside a fictional host shell. Follow it for all UI work.
+
+## AI cost rules (free tier)
+- No paid APIs or providers.
+- Max 2 LLM calls per case (planner, then writer).
+- Every LLM call goes through `lib/ai/budget.ts`.
+- Always set `reasoning_effort: "low"` and `max_completion_tokens`.
+- CI never calls Groq (`LLM_MODE=mock`).
+- Rules mode must always work, including with `LLM_MODE=off`.

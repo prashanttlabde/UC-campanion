@@ -11,6 +11,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
@@ -89,6 +90,9 @@ export const cases = pgTable(
     nextSteps: jsonb("next_steps").notNull(),
     caseSummary: text("case_summary").notNull(),
     sources: jsonb("sources").notNull(),
+    toolsPlanned: text("tools_planned").array().notNull().default(sql`'{}'::text[]`),
+    toolOverrides: text("tool_overrides").array().notNull().default(sql`'{}'::text[]`),
+    mode: text("mode").notNull().default("llm"), // llm | rules
     toolsCalled: text("tools_called").array().notNull().default(sql`'{}'::text[]`),
     model: text("model").notNull(),
     promptVersion: text("prompt_version").notNull().default("v1"),
@@ -159,4 +163,25 @@ export const evalRuns = pgTable("eval_runs", {
   model: text("model").notNull(),
   totals: jsonb("totals").notNull(),
   passed: boolean("passed").notNull(),
+});
+
+export const llmUsage = pgTable(
+  "llm_usage",
+  {
+    id: id(),
+    model: text("model").notNull(),
+    minuteBucket: timestamp("minute_bucket", { withTimezone: true }).notNull(),
+    dayBucket: date("day_bucket").notNull(), // IST day
+    tokensIn: integer("tokens_in").notNull().default(0),
+    tokensOut: integer("tokens_out").notNull().default(0),
+    requests: integer("requests").notNull().default(0),
+    mode: text("mode").notNull().default("live"),
+  },
+  (t) => [uniqueIndex("llm_usage_model_minute_uq").on(t.model, t.minuteBucket)],
+);
+
+export const llmCache = pgTable("llm_cache", {
+  key: text("key").primaryKey(), // sha256(model + prompt version + masked input)
+  value: jsonb("value").notNull(),
+  createdAt: ts("created_at"),
 });

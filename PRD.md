@@ -116,3 +116,13 @@
 - **Copy tone:** plain English, short sentences, no jargon. Hinglish examples as placeholders ("AC phir se pani tapka raha hai").
 - **Agent loading:** step text ("Understanding your issue… Checking your cover… Preparing your summary…"), driven by tool events streamed from the server (SSE), or a stepped spinner if streaming isn't done in time.
 - **Components to build** (in /components/ui): Button, Card, Badge (cover status), Field, Select, Textarea with counter, Toggle, Tabs, Sheet, Toast, EmptyState, Skeleton, CopyButton, StepList, SourceList, ConfidenceCard, FeedbackBar.
+
+## Free-tier constraints (Groq only, no paid APIs)
+- Limits per model (confirm on the Groq console Limits page): `gpt-oss-120b` and `gpt-oss-20b` each 30 RPM / 1,000 RPD / 8,000 TPM / 200,000 TPD. Tokens per minute is the binding limit. Each model has its own bucket.
+- **Design:** at most 2 LLM calls per case. Planner (20b) picks the issue type and tools, tools run in code, writer (120b) produces steps and summary. Budget is about 3,000 tokens a case.
+- **Fallback ladder** for every call: primary model, then the other gpt-oss model once on 429 or 5xx, then **rules mode** (no LLM). If `retry-after` is 8 s or less, wait once and retry; a tester never waits more than 10 s.
+- **Rules mode UX:** keyword classifier (English, Hindi, Hinglish), the same deterministic tools, template steps and summary. Shown with the note: "Quick answer: our AI is busy, so this uses simple rules. It's still based on your cover and the public policy."
+- **Caps:** 15 AI cases and 10 AI extractions per workspace per day, and a reserved token buffer per model for the author's demos. Over a cap the app uses rules mode with a friendly note; it never shows an error.
+- Extra acceptance criteria:
+  - With `LLM_MODE=off`, the full help flow, refusal and sample all still work in rules mode.
+  - The sample flow costs 0 live tokens (served from cache).

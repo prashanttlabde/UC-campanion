@@ -11,6 +11,8 @@ const plannerOnly = args.has("--planner-only");
 const force = args.has("--force");
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
 process.env.EVAL_RUN = "1";
+// The eval uses one workspace for all scenarios; the per-workspace daily cap is for testers, not the harness.
+process.env.AI_CASES_PER_WORKSPACE_PER_DAY = "1000";
 process.env.LLM_MODE = mock ? "mock" : "live";
 
 type Expect = {

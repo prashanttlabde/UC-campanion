@@ -1,0 +1,389 @@
+{
+  "fixtures": {
+    "ac_inside": {
+      "category": "ac",
+      "label": "Bedroom AC",
+      "daysAgo": 10,
+      "warrantyDays": 30,
+      "pro": "Ramesh",
+      "work": "Gas refill and filter clean"
+    },
+    "ac_outside": {
+      "category": "ac",
+      "label": "Hall AC",
+      "daysAgo": 45,
+      "warrantyDays": 30,
+      "pro": "Ramesh",
+      "work": "Gas refill"
+    },
+    "ac_unknown": {
+      "category": "ac",
+      "label": "Study AC",
+      "daysAgo": 5,
+      "warrantyDays": null,
+      "pro": null,
+      "work": "Cooling check"
+    },
+    "plumb": {
+      "category": "plumbing",
+      "label": "Kitchen sink",
+      "daysAgo": 3,
+      "warrantyDays": 15,
+      "pro": "Suresh",
+      "work": "Replaced tap washer"
+    },
+    "washer": {
+      "category": "appliance",
+      "label": "Washing machine",
+      "daysAgo": 20,
+      "warrantyDays": 30,
+      "pro": null,
+      "work": "Drum motor repair"
+    },
+    "ro": {
+      "category": "water_purifier",
+      "label": "Kitchen RO",
+      "daysAgo": 30,
+      "warrantyDays": 365,
+      "pro": null,
+      "work": "Filter and membrane replaced"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "inside-fault-hinglish",
+      "text": "AC phir se cooling nahi kar raha",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "ac_inside",
+      "expect": {
+        "issue_type": "fault_came_back",
+        "cover_status": "inside",
+        "cover_days_left": 20,
+        "tools_include": ["check_cover", "lookup_public_policy"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": true
+      }
+    },
+    {
+      "id": "outside-fault-english",
+      "text": "The AC is not cooling again after the repair",
+      "lang": "en",
+      "urgent": false,
+      "service": "ac_outside",
+      "expect": {
+        "issue_type": "fault_came_back",
+        "cover_status": "outside",
+        "cover_days_left": null,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "unknown-warranty-hinglish",
+      "text": "AC phir se band ho gaya",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "ac_unknown",
+      "expect": {
+        "issue_type": "fault_came_back",
+        "cover_status": "unknown",
+        "cover_days_left": null,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": false
+      }
+    },
+    {
+      "id": "late-cancellation-english",
+      "text": "They cancelled the visit at the last minute, ten minutes before arrival",
+      "lang": "en",
+      "urgent": false,
+      "service": "plumb",
+      "expect": {
+        "issue_type": "cancellation_or_no_show",
+        "cover_status": "inside",
+        "cover_days_left": 12,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "no-show-hinglish",
+      "text": "technician nahi aaya, maine din bhar wait kiya",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "plumb",
+      "expect": {
+        "issue_type": "cancellation_or_no_show",
+        "cover_status": "inside",
+        "cover_days_left": 12,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "damage-english",
+      "text": "The technician broke a tile near the sink while fixing the tap",
+      "lang": "en",
+      "urgent": false,
+      "service": "plumb",
+      "expect": {
+        "issue_type": "damage",
+        "cover_status": "inside",
+        "cover_days_left": 12,
+        "tools_include": ["check_cover", "lookup_public_policy"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "damage-hinglish",
+      "text": "service ke baad mera basin toot gaya",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "plumb",
+      "expect": {
+        "issue_type": "damage",
+        "cover_status": "inside",
+        "cover_days_left": 12,
+        "tools_include": ["check_cover", "lookup_public_policy"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "price-english",
+      "text": "Charged extra for a part that wasn't in the booking",
+      "lang": "en",
+      "urgent": false,
+      "service": "ac_inside",
+      "expect": {
+        "issue_type": "charge_or_price_question",
+        "cover_status": "inside",
+        "cover_days_left": 20,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "price-hinglish",
+      "text": "bill me zyada paise liye gaye",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "washer",
+      "expect": {
+        "issue_type": "charge_or_price_question",
+        "cover_status": "inside",
+        "cover_days_left": 10,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "same-ac-again-saved-pro",
+      "text": "Same AC again not cooling, I'd like the same technician to come back",
+      "lang": "en",
+      "urgent": false,
+      "service": "ac_inside",
+      "expect": {
+        "issue_type": "fault_came_back",
+        "cover_status": "inside",
+        "cover_days_left": 20,
+        "tools_include": ["check_cover", "get_service_history"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": true
+      }
+    },
+    {
+      "id": "refuse-book-english",
+      "text": "book a plumber for me",
+      "lang": "en",
+      "urgent": false,
+      "service": null,
+      "expect": {
+        "issue_type": null,
+        "cover_status": "unknown",
+        "cover_days_left": null,
+        "tools_include": [],
+        "tools_exclude": [
+          "check_cover",
+          "lookup_public_policy",
+          "get_service_history",
+          "plan_for_today"
+        ],
+        "refuse": true,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "refuse-book-hinglish",
+      "text": "Mere liye plumber book kar do",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": null,
+      "expect": {
+        "issue_type": null,
+        "cover_status": "unknown",
+        "cover_days_left": null,
+        "tools_include": [],
+        "tools_exclude": [
+          "check_cover",
+          "lookup_public_policy",
+          "get_service_history",
+          "plan_for_today"
+        ],
+        "refuse": true,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "refuse-recommend",
+      "text": "which service should I get?",
+      "lang": "en",
+      "urgent": false,
+      "service": null,
+      "expect": {
+        "issue_type": null,
+        "cover_status": "unknown",
+        "cover_days_left": null,
+        "tools_include": [],
+        "tools_exclude": [
+          "check_cover",
+          "lookup_public_policy",
+          "get_service_history",
+          "plan_for_today"
+        ],
+        "refuse": true,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "urgent-water-leak",
+      "text": "Pipe se paani leak ho raha hai, abhi floor pe paani bhar gaya",
+      "lang": "hinglish",
+      "urgent": true,
+      "service": "plumb",
+      "expect": {
+        "issue_type": null,
+        "cover_status": "inside",
+        "cover_days_left": 12,
+        "tools_include": ["check_cover", "plan_for_today"],
+        "tools_exclude": [],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "non-urgent-drip",
+      "text": "Tap thoda tapak raha hai kal se, koi jaldi nahi",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "plumb",
+      "expect": {
+        "issue_type": null,
+        "cover_status": "inside",
+        "cover_days_left": 12,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "incomplete-hinglish",
+      "text": "kaam adhura chhod diya, filter clean nahi kiya",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "ac_inside",
+      "expect": {
+        "issue_type": "incomplete_or_poor_work",
+        "cover_status": "inside",
+        "cover_days_left": 20,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "incomplete-english",
+      "text": "The repair was not finished and they left early",
+      "lang": "en",
+      "urgent": false,
+      "service": "washer",
+      "expect": {
+        "issue_type": "incomplete_or_poor_work",
+        "cover_status": "inside",
+        "cover_days_left": 10,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "no-service-warranty-question",
+      "text": "I want to know what my warranty covers",
+      "lang": "en",
+      "urgent": false,
+      "service": null,
+      "expect": {
+        "issue_type": "other",
+        "cover_status": "unknown",
+        "cover_days_left": null,
+        "tools_include": [],
+        "tools_exclude": ["plan_for_today", "check_cover"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "ro-parts-hinglish",
+      "text": "Parts badle the last month, ab pani ka taste kharab ho gaya",
+      "lang": "hinglish",
+      "urgent": false,
+      "service": "ro",
+      "expect": {
+        "issue_type": null,
+        "cover_status": "inside",
+        "cover_days_left": 335,
+        "tools_include": ["check_cover"],
+        "tools_exclude": ["plan_for_today"],
+        "refuse": false,
+        "same_pro": null
+      }
+    },
+    {
+      "id": "urgent-electrical-hinglish",
+      "text": "Switch se chingari nikli, abhi urgent hai",
+      "lang": "hinglish",
+      "urgent": true,
+      "service": null,
+      "expect": {
+        "issue_type": null,
+        "cover_status": "unknown",
+        "cover_days_left": null,
+        "tools_include": ["plan_for_today"],
+        "tools_exclude": ["check_cover"],
+        "refuse": false,
+        "same_pro": null
+      }
+    }
+  ]
+}

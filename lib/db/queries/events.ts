@@ -18,3 +18,14 @@ export async function countLlmExtractsToday(workspaceId: string): Promise<number
     );
   return r.n;
 }
+
+export async function hasEvent(
+  workspaceId: string,
+  name: (typeof events.$inferSelect)["name"],
+): Promise<boolean> {
+  const [r] = await db()
+    .select({ n: sql<number>`count(*)::int` })
+    .from(events)
+    .where(and(eq(events.workspaceId, workspaceId), eq(events.name, name)));
+  return r.n > 0;
+}

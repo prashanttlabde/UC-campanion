@@ -106,6 +106,61 @@ export function applyGuardrails(
   return { tools: TOOL_ORDER.filter((t) => set.has(t)), overrides };
 }
 
+export type PlanResult = {
+  plan: Plan;
+  plannedRaw: ToolName[];
+  model: string;
+  mode: "llm" | "rules";
+};
+
+/** Step 1: planner (20b). Falls back to the keyword classifier when the model is unavailable. */
+export async function planCase(input: {
+  masked: string;
+  urgent: boolean;
+  service: Awaited<ReturnType<typeof getServiceWithApplianceById>>;
+  useLlm: boolean;
+}): Promise<PlanResult> {
+  const { masked, urgent, service } = input;
+  const fallback = (): PlanResult => {
+    const plan = rulesPlan(masked, urgent, Boolean(service));
+    return { plan, plannedRaw: plan.tools, model: "rules", mode: "rules" };
+  };
+  if (!input.useLlm) return fallback();
+  const r = await runLlm({
+    role: "planner",
+    system: prompt("planner"),
+    user: JSON.stringify({
+      text: masked,
+      urgent,
+      service: service
+        ? {
+            category: service.category,
+            date: service.serviceDate,
+            has_warranty_days: service.warrantyDays !== null,
+            has_pro_name: Boolean(service.proFirstName),
+          }
+        : null,
+    }),
+    maxOut: 200,
+    schema: PlannerOutputSchema,
+  });
+  if (!r) return fallback();
+  const plannedRaw = r.data.tools
+    .map((t) => ToolNameSchema.safeParse(t))
+    .flatMap((p) => (p.success ? [p.data] : []));
+  const refuse: RefuseReason = r.data.refuse
+    ? r.data.refuse_reason && r.data.refuse_reason !== "other"
+      ? r.data.refuse_reason
+      : "book_or_contact"
+    : detectRefusal(masked); // certain refusals are enforced in code even if the model missed them
+  return {
+    plan: { issueType: r.data.issue_type, tools: plannedRaw, refuse },
+    plannedRaw,
+    model: r.model === "cache" ? plannerModel() : r.model,
+    mode: "llm",
+  };
+}
+
 export async function runCase(opts: {
   workspaceId: string;
   serviceId?: string | null;
@@ -135,53 +190,11 @@ export async function runCase(opts: {
   if (mode === "llm" && (llmMode() === "off" || capped)) mode = "rules";
 
   step("classify_issue");
-  let plan: Plan;
-  let plannedRaw: ToolName[] = [];
-  let model = "rules";
-
-  if (mode === "llm") {
-    const r = await runLlm({
-      role: "planner",
-      system: prompt("planner"),
-      user: JSON.stringify({
-        text: masked,
-        urgent,
-        service: service
-          ? {
-              category: service.category,
-              date: service.serviceDate,
-              has_warranty_days: service.warrantyDays !== null,
-              has_pro_name: Boolean(proName),
-            }
-          : null,
-      }),
-      maxOut: 300,
-      schema: PlannerOutputSchema,
-    });
-    if (r) {
-      model = r.model === "cache" ? plannerModel() : r.model;
-      plannedRaw = r.data.tools
-        .map((t) => ToolNameSchema.safeParse(t))
-        .flatMap((p) => (p.success ? [p.data] : []));
-      plan = {
-        issueType: r.data.issue_type,
-        tools: plannedRaw,
-        refuse: r.data.refuse
-          ? r.data.refuse_reason && r.data.refuse_reason !== "other"
-            ? r.data.refuse_reason
-            : "book_or_contact"
-          : null,
-      };
-      // Certain refusals are enforced in code even if the model missed them.
-      plan.refuse ??= detectRefusal(masked);
-    } else {
-      mode = "rules";
-      plan = rulesPlan(masked, urgent, Boolean(service));
-    }
-  } else {
-    plan = rulesPlan(masked, urgent, Boolean(service));
-  }
-  if (mode !== "llm") plannedRaw = plan.tools;
+  const planned = await planCase({ masked, urgent, service, useLlm: mode === "llm" });
+  const plan = planned.plan;
+  const plannedRaw = planned.plannedRaw;
+  let model = planned.model;
+  if (mode === "llm" && planned.mode === "rules") mode = "rules";
 
   // ---- refusal: no tools, no writer --------------------------------------
   if (plan.refuse) {
@@ -294,7 +307,7 @@ export async function runCase(opts: {
         same_pro: wantsSamePro ? proName : null,
         text: masked,
       }),
-      maxOut: 650,
+      maxOut: 450,
       schema: WriterOutputSchema,
     });
     if (w) {

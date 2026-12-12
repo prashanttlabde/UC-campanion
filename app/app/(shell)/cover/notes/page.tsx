@@ -50,13 +50,22 @@ export default async function NotesList() {
                     href={`/app/cover/notes/${a.id}`}
                     className="flex h-full min-h-32 flex-col gap-2 rounded-tile border border-line bg-card p-3"
                   >
-                    <Icon size={28} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
+                    <Icon
+                      size={28}
+                      strokeWidth={1.75}
+                      className="text-primary"
+                      aria-hidden="true"
+                    />
                     <span className="text-base font-semibold text-ink">{a.label}</span>
                     <span className="text-sm text-muted">
                       {mine.length} service{mine.length === 1 ? "" : "s"}
                       {latest ? ` · last on ${formatDay(latest.serviceDate)}` : ""}
                     </span>
-                    {latest ? <CoverStatusBadge cover={computeCover(latest.serviceDate, latest.warrantyDays)} /> : null}
+                    {latest ? (
+                      <CoverStatusBadge
+                        cover={computeCover(latest.serviceDate, latest.warrantyDays)}
+                      />
+                    ) : null}
                   </Link>
                 </li>
               );

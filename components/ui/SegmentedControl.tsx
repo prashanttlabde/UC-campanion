@@ -13,7 +13,11 @@ export function SegmentedControl<T extends string>({
   options: ReadonlyArray<{ value: T; label: string }>;
 }) {
   return (
-    <div role="tablist" aria-label={label} className="grid grid-flow-col gap-1 rounded-full bg-surface p-1">
+    <div
+      role="tablist"
+      aria-label={label}
+      className="grid grid-flow-col gap-1 rounded-full bg-surface p-1"
+    >
       {options.map((o) => (
         <button
           key={o.value}

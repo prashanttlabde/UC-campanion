@@ -59,7 +59,12 @@ export function CoverCard({
       {policy.map((p) => (
         <p key={p.key} className="text-xs leading-4 text-muted">
           {copy.cover.policyLead} {p.fact}{" "}
-          <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+          <a
+            href={p.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline"
+          >
             {copy.cover.source} ↗
           </a>
           . {p.caveat}

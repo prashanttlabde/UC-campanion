@@ -24,7 +24,9 @@ export function ChipGroup<T extends string>({
             key={o.value}
             className={cn(
               "flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary",
-              value === o.value ? "border-primary bg-primary text-white" : "border-line bg-card text-ink",
+              value === o.value
+                ? "border-primary bg-primary text-white"
+                : "border-line bg-card text-ink",
             )}
           >
             <input

@@ -10,11 +10,16 @@ import { cn } from "@/lib/cn";
 import { copy } from "@/lib/copy";
 import { SAMPLE_TEXT } from "@/lib/ai/sample";
 import { ResultView } from "./ResultView";
+import { ConfidenceCard } from "./ConfidenceCard";
 import { CaseResultSchema, type CaseResult } from "@/lib/validation/case";
 
 export type HelpService = { id: string; label: string; isSample: boolean };
 
-const PLACEHOLDERS = ["AC phir se cooling nahi kar raha", "The plumber didn't show up", "Charged extra for a part"];
+const PLACEHOLDERS = [
+  "AC phir se cooling nahi kar raha",
+  "The plumber didn't show up",
+  "Charged extra for a part",
+];
 const STEP_LABELS: Record<string, string> = {
   classify_issue: "Understanding your issue",
   check_cover: "Checking your cover",
@@ -26,7 +31,15 @@ const STEP_LABELS: Record<string, string> = {
 
 type Stage = "input" | "loading" | "result" | "error";
 
-export function HelpFlow({ services, preselect }: { services: HelpService[]; preselect: string | null }) {
+export function HelpFlow({
+  services,
+  preselect,
+  showAfterCard,
+}: {
+  services: HelpService[];
+  preselect: string | null;
+  showAfterCard: boolean;
+}) {
   const [serviceId, setServiceId] = useState<string | null>(preselect);
   const [text, setText] = useState("");
   const [urgent, setUrgent] = useState(false);
@@ -61,7 +74,12 @@ export function HelpFlow({ services, preselect }: { services: HelpService[]; pre
       });
       if (!res.ok || !res.body) {
         const j = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
-        setError({ message: j?.error?.message ?? "Something went wrong on our side. Your text is still here. Try again.", retryable: res.status !== 429 });
+        setError({
+          message:
+            j?.error?.message ??
+            "Something went wrong on our side. Your text is still here. Try again.",
+          retryable: res.status !== 429,
+        });
         setStage("error");
         return;
       }
@@ -78,7 +96,12 @@ export function HelpFlow({ services, preselect }: { services: HelpService[]; pre
         for (const f of frames) {
           const line = f.replace(/^data: /, "");
           if (!line) continue;
-          const ev = JSON.parse(line) as { type: string; name?: string; case?: unknown; message?: string };
+          const ev = JSON.parse(line) as {
+            type: string;
+            name?: string;
+            case?: unknown;
+            message?: string;
+          };
           if (ev.type === "tool" && ev.name) setSteps((s) => [...s, ev.name as string]);
           if (ev.type === "result") {
             setResult(CaseResultSchema.parse(ev.case));
@@ -86,15 +109,29 @@ export function HelpFlow({ services, preselect }: { services: HelpService[]; pre
             requestAnimationFrame(() => resultRef.current?.focus());
           }
           if (ev.type === "error") {
-            setError({ message: ev.message ?? "Something went wrong on our side. Your text is still here. Try again.", retryable: true });
+            setError({
+              message:
+                ev.message ??
+                "Something went wrong on our side. Your text is still here. Try again.",
+              retryable: true,
+            });
             setStage("error");
           }
         }
       }
       setStage((s) => (s === "loading" ? "error" : s));
-      setError((er) => er ?? { message: "Something went wrong on our side. Your text is still here. Try again.", retryable: true });
+      setError(
+        (er) =>
+          er ?? {
+            message: "Something went wrong on our side. Your text is still here. Try again.",
+            retryable: true,
+          },
+      );
     } catch {
-      setError({ message: "Something went wrong on our side. Your text is still here. Try again.", retryable: true });
+      setError({
+        message: "Something went wrong on our side. Your text is still here. Try again.",
+        retryable: true,
+      });
       setStage("error");
     }
   }
@@ -108,7 +145,11 @@ export function HelpFlow({ services, preselect }: { services: HelpService[]; pre
             const last = i === arr.length - 1;
             return (
               <li key={s + i} className="flex items-center gap-3 text-base text-ink">
-                {last ? <Loader2 size={20} className="animate-spin text-primary" aria-hidden="true" /> : <Check size={20} className="text-primary" aria-hidden="true" />}
+                {last ? (
+                  <Loader2 size={20} className="animate-spin text-primary" aria-hidden="true" />
+                ) : (
+                  <Check size={20} className="text-primary" aria-hidden="true" />
+                )}
                 {STEP_LABELS[s] ?? s}
                 {last ? "…" : ""}
               </li>
@@ -126,9 +167,23 @@ export function HelpFlow({ services, preselect }: { services: HelpService[]; pre
           <h1 className="mb-4 text-[28px] font-bold leading-[34px]">Your next steps</h1>
           <ResultView result={result} showFeedback />
         </div>
+        {showAfterCard ? <ConfidenceCard phase="after" /> : null}
         <div className="flex gap-2">
-          <Link href={`/app/cover/cases/${result.id}`} className={buttonClass("secondary", "flex-1")}>Open this case</Link>
-          <Button variant="secondary" className="flex-1" onClick={() => { setStage("input"); setResult(null); setText(""); }}>
+          <Link
+            href={`/app/cover/cases/${result.id}`}
+            className={buttonClass("secondary", "flex-1")}
+          >
+            Open this case
+          </Link>
+          <Button
+            variant="secondary"
+            className="flex-1"
+            onClick={() => {
+              setStage("input");
+              setResult(null);
+              setText("");
+            }}
+          >
             Start another
           </Button>
         </div>
@@ -141,42 +196,75 @@ export function HelpFlow({ services, preselect }: { services: HelpService[]; pre
       <h1 className="text-[28px] font-bold leading-[34px]">What went wrong?</h1>
 
       <fieldset>
-        <legend className="mb-1.5 text-base font-semibold text-ink">Related service (optional)</legend>
+        <legend className="mb-1.5 text-base font-semibold text-ink">
+          Related service (optional)
+        </legend>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           {[{ id: null, label: "Not linked to a service" }, ...services].map((s) => (
             <label
               key={s.id ?? "none"}
               className={cn(
                 "flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-4 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary",
-                serviceId === s.id ? "border-primary bg-primary text-white" : "border-line bg-card text-ink",
+                serviceId === s.id
+                  ? "border-primary bg-primary text-white"
+                  : "border-line bg-card text-ink",
               )}
             >
-              <input type="radio" name="service" className="sr-only" checked={serviceId === s.id} onChange={() => setServiceId(s.id)} />
+              <input
+                type="radio"
+                name="service"
+                className="sr-only"
+                checked={serviceId === s.id}
+                onChange={() => setServiceId(s.id)}
+              />
               {s.label}
             </label>
           ))}
         </div>
       </fieldset>
 
-      <Field label="Describe the problem" htmlFor="issue-text" hint="English, Hindi or Hinglish is fine." error={error?.retryable === false ? error.message : undefined}>
-        <Textarea id="issue-text" maxLength={1000} placeholder={PLACEHOLDERS[ph]} value={text} onChange={(e) => setText(e.target.value)} />
+      <Field
+        label="Describe the problem"
+        htmlFor="issue-text"
+        hint="English, Hindi or Hinglish is fine."
+        error={error?.retryable === false ? error.message : undefined}
+      >
+        <Textarea
+          id="issue-text"
+          maxLength={1000}
+          placeholder={PLACEHOLDERS[ph]}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
       </Field>
       {selected?.isSample && !text ? (
-        <Button variant="ghost" onClick={() => setText(SAMPLE_TEXT)}>Use the sample problem</Button>
+        <Button variant="ghost" onClick={() => setText(SAMPLE_TEXT)}>
+          Use the sample problem
+        </Button>
       ) : null}
 
-      <Toggle id="urgent" label="It's urgent / happening today" checked={urgent} onChange={setUrgent} />
+      <Toggle
+        id="urgent"
+        label="It's urgent / happening today"
+        checked={urgent}
+        onChange={setUrgent}
+      />
       <p className="rounded-xl bg-primary-soft p-3 text-sm text-ink">{copy.privacyNotice}</p>
 
       {stage === "error" && error ? (
-        <div role="alert" className="flex items-start gap-2 rounded-xl bg-attention-soft p-3 text-sm font-semibold text-attention">
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl bg-attention-soft p-3 text-sm font-semibold text-attention"
+        >
           <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           {error.message}
         </div>
       ) : null}
 
       <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[430px] border-t border-line bg-white p-4">
-        <Button type="submit" className="w-full">{stage === "error" && error?.retryable ? "Retry" : "Get my next steps"}</Button>
+        <Button type="submit" className="w-full">
+          {stage === "error" && error?.retryable ? "Retry" : "Get my next steps"}
+        </Button>
       </div>
     </form>
   );

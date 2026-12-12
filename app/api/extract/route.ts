@@ -16,12 +16,25 @@ export async function POST(request: Request) {
   const body = await readJsonLimited(request, 8_000);
   const parsed = ExtractRequestSchema.safeParse(body);
   if (!parsed.success) {
-    return jsonError(400, "invalid", parsed.error.issues[0]?.message ?? "Check the text and try again.");
+    return jsonError(
+      400,
+      "invalid",
+      parsed.error.issues[0]?.message ?? "Check the text and try again.",
+    );
   }
 
   const ws = await ensureWorkspace();
-  const rl = await rateLimit({ ip: clientIp(request.headers), route: "extract", workspaceId: ws.id, limit: 10, windowSeconds: 600 });
-  if (!rl.ok) return jsonError(429, "rate_limited", RATE_LIMIT_MESSAGE, { "retry-after": String(rl.retryAfterSeconds) });
+  const rl = await rateLimit({
+    ip: clientIp(request.headers),
+    route: "extract",
+    workspaceId: ws.id,
+    limit: 10,
+    windowSeconds: 600,
+  });
+  if (!rl.ok)
+    return jsonError(429, "rate_limited", RATE_LIMIT_MESSAGE, {
+      "retry-after": String(rl.retryAfterSeconds),
+    });
 
   const allowLlm = (await countLlmExtractsToday(ws.id)) < limits().extractsPerWorkspacePerDay;
   const result = await extractDraft(parsed.data.text, { allowLlm });

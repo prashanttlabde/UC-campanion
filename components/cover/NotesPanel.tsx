@@ -27,7 +27,10 @@ export function NotesPanel({
       {notes.length ? (
         <ul className="space-y-2">
           {notes.map((n) => (
-            <li key={n.id} className="flex items-start justify-between gap-2 rounded-tile border border-line bg-card p-3">
+            <li
+              key={n.id}
+              className="flex items-start justify-between gap-2 rounded-tile border border-line bg-card p-3"
+            >
               <p className="text-base">{n.body}</p>
               <button
                 type="button"

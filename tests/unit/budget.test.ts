@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { budgetAllows, estimateTokens, minuteBucketFor } from "@/lib/ai/budget";
+import { budgetAllows, estimateTokens, minuteBucketFor, rollingMinute } from "@/lib/ai/budget";
 import { limits } from "@/lib/ai/limits";
 
 const L = limits(); // tpm 8000, tpd 200000, rpm 30, rpd 1000, reserve 20000
@@ -30,5 +30,22 @@ describe("budget guard", () => {
     expect(minuteBucketFor(new Date("2026-12-12T10:07:31Z")).toISOString()).toBe(
       "2026-12-12T10:07:00.000Z",
     );
+  });
+
+  it("rolling window: current minute counts fully, previous minute fades out", () => {
+    const now = new Date("2026-12-12T10:07:15Z"); // 15 s into the minute: 75% of the previous minute is still in the window
+    const cur = new Date("2026-12-12T10:07:00Z");
+    const prev = new Date("2026-12-12T10:06:00Z");
+    const old = new Date("2026-12-12T10:05:00Z");
+    const r = rollingMinute(
+      [
+        { bucket: cur, tokens: 1000, requests: 2 },
+        { bucket: prev, tokens: 4000, requests: 8 },
+        { bucket: old, tokens: 9999, requests: 99 },
+      ],
+      now,
+    );
+    expect(r.tokens).toBe(1000 + 3000);
+    expect(r.requests).toBe(2 + 6);
   });
 });

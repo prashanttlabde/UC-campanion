@@ -13,7 +13,11 @@ import { copy } from "@/lib/copy";
 
 export const dynamic = "force-dynamic";
 
-export default async function ApplianceNotes({ params }: { params: Promise<{ applianceId: string }> }) {
+export default async function ApplianceNotes({
+  params,
+}: {
+  params: Promise<{ applianceId: string }>;
+}) {
   const { applianceId } = await params;
   const ws = await getWorkspace();
   if (!ws || !IdSchema.safeParse(applianceId).success) notFound();
@@ -27,7 +31,10 @@ export default async function ApplianceNotes({ params }: { params: Promise<{ app
     <>
       <BackHeader title={appliance.label} href="/app/cover/notes" />
       <main className="space-y-6 p-4">
-        <Link href={`/app/cover/notes/${appliance.id}/show`} className={buttonClass("primary", "w-full")}>
+        <Link
+          href={`/app/cover/notes/${appliance.id}/show`}
+          className={buttonClass("primary", "w-full")}
+        >
           {copy.notes.show}
         </Link>
         <section aria-labelledby="timeline">
@@ -40,7 +47,10 @@ export default async function ApplianceNotes({ params }: { params: Promise<{ app
           <h2 id="notes" className="mb-3 text-xl font-semibold">
             Notes
           </h2>
-          <NotesPanel applianceId={appliance.id} notes={notes.map((n) => ({ id: n.id, body: n.body }))} />
+          <NotesPanel
+            applianceId={appliance.id}
+            notes={notes.map((n) => ({ id: n.id, body: n.body }))}
+          />
         </section>
       </main>
     </>

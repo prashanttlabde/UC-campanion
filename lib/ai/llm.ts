@@ -80,11 +80,19 @@ export async function runLlm<T>(opts: {
   let waited = 0;
 
   for (const model of order) {
-    if (!(await checkBudget(model, est))) continue;
+    if (!(await checkBudget(model, est))) {
+      if (process.env.LLM_DEBUG === "1")
+        console.warn(`[llm] ${opts.role} ${model}: skipped by budget guard`);
+      continue;
+    }
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const r = await chat({ model, system: opts.system, user: opts.user, maxOut: opts.maxOut });
-        await recordUsage(model, { tokensIn: r.tokensIn, tokensOut: r.tokensOut }, "live");
+        await recordUsage(
+          model,
+          { tokensIn: r.tokensIn, tokensOut: r.tokensOut, tokensReserved: est },
+          "live",
+        );
         const parsed = opts.schema.safeParse(safeParse(r.content));
         if (!parsed.success) return null; // invalid output: rules mode, no extra tokens spent
         try {
@@ -101,6 +109,10 @@ export async function runLlm<T>(opts: {
         };
       } catch (e) {
         if (!(e instanceof LlmHttpError)) return null;
+        if (process.env.LLM_DEBUG === "1")
+          console.warn(
+            `[llm] ${opts.role} ${model} attempt ${attempt}: HTTP ${e.status}, retry-after ${e.retryAfterMs ?? "none"} ms`,
+          );
         const retriable = e.status === 429 || e.status >= 500;
         if (!retriable) return null; // bad key or request: rules mode
         if (

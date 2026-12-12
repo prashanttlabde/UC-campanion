@@ -19,6 +19,7 @@ export async function logEvent(
   name: (typeof EVENT_NAMES)[number],
   props: Record<string, boolean | number | string> = {},
 ): Promise<void> {
+  if (process.env.EVAL_RUN === "1") return; // eval traffic is not product usage
   const parsedName = EventNameSchema.parse(name);
   const parsedProps = EventPropsSchema.parse(props);
   try {

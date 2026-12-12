@@ -11,9 +11,15 @@ export function PublicFrame({ children }: { children: React.ReactNode }) {
         <footer className="mt-12 space-y-2 border-t border-line pt-6 text-sm text-muted">
           <p>{copy.independence}</p>
           <nav aria-label="Footer" className="flex gap-4">
-            <Link href="/about" className="underline">About</Link>
-            <Link href="/privacy" className="underline">Privacy</Link>
-            <Link href="/" className="underline">Home</Link>
+            <Link href="/about" className="underline">
+              About
+            </Link>
+            <Link href="/privacy" className="underline">
+              Privacy
+            </Link>
+            <Link href="/" className="underline">
+              Home
+            </Link>
           </nav>
         </footer>
       </div>

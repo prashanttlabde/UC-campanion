@@ -7,14 +7,25 @@ export function CoverStatusBlock({ cover }: { cover: CoverResult }) {
   if (cover.status === "inside" && cover.daysLeft !== null && cover.endsOn) {
     const last = cover.daysLeft === 0;
     return (
-      <div className="flex items-center gap-3 rounded-xl bg-primary-soft p-3 text-ink" data-testid="cover-status" data-status="inside">
-        <ShieldCheck size={28} strokeWidth={1.75} className="shrink-0 text-primary" aria-hidden="true" />
+      <div
+        className="flex items-center gap-3 rounded-xl bg-primary-soft p-3 text-ink"
+        data-testid="cover-status"
+        data-status="inside"
+      >
+        <ShieldCheck
+          size={28}
+          strokeWidth={1.75}
+          className="shrink-0 text-primary"
+          aria-hidden="true"
+        />
         <div>
           {last ? (
             <p className="text-base font-semibold">{copy.cover.endsToday}</p>
           ) : (
             <p>
-              <span className="font-display text-[34px] font-bold leading-10">{cover.daysLeft}</span>{" "}
+              <span className="font-display text-[34px] font-bold leading-10">
+                {cover.daysLeft}
+              </span>{" "}
               <span className="text-base font-semibold">
                 {cover.daysLeft === 1 ? copy.cover.dayLeft : copy.cover.daysLeft}
               </span>
@@ -29,8 +40,17 @@ export function CoverStatusBlock({ cover }: { cover: CoverResult }) {
   }
   if (cover.status === "outside" && cover.endsOn) {
     return (
-      <div className="flex items-center gap-3 rounded-xl bg-attention-soft p-3 text-ink" data-testid="cover-status" data-status="outside">
-        <ShieldOff size={28} strokeWidth={1.75} className="shrink-0 text-attention" aria-hidden="true" />
+      <div
+        className="flex items-center gap-3 rounded-xl bg-attention-soft p-3 text-ink"
+        data-testid="cover-status"
+        data-status="outside"
+      >
+        <ShieldOff
+          size={28}
+          strokeWidth={1.75}
+          className="shrink-0 text-attention"
+          aria-hidden="true"
+        />
         <p className="text-base font-semibold">
           {copy.cover.endedOn} {formatDay(cover.endsOn)}
         </p>
@@ -38,7 +58,11 @@ export function CoverStatusBlock({ cover }: { cover: CoverResult }) {
     );
   }
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-surface p-3 text-ink" data-testid="cover-status" data-status="unknown">
+    <div
+      className="flex items-center gap-3 rounded-xl bg-surface p-3 text-ink"
+      data-testid="cover-status"
+      data-status="unknown"
+    >
       <HelpCircle size={28} strokeWidth={1.75} className="shrink-0 text-muted" aria-hidden="true" />
       <div>
         <p className="text-base font-semibold">{copy.cover.coverUnknown}</p>

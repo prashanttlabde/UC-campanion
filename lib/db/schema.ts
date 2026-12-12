@@ -188,6 +188,8 @@ export const llmUsage = pgTable(
     dayBucket: date("day_bucket").notNull(), // IST day
     tokensIn: integer("tokens_in").notNull().default(0),
     tokensOut: integer("tokens_out").notNull().default(0),
+    // prompt estimate + max_completion_tokens: what Groq counts against TPM when the request starts
+    tokensReserved: integer("tokens_reserved").notNull().default(0),
     requests: integer("requests").notNull().default(0),
     mode: text("mode").notNull().default("live"),
   },

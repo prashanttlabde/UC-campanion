@@ -28,7 +28,10 @@ export function EmptyCover() {
           {copy.cover.how.map((h, i) => {
             const Icon = ICONS[i];
             return (
-              <li key={h.title} className="flex flex-col items-center gap-1 rounded-tile bg-surface p-3 text-center">
+              <li
+                key={h.title}
+                className="flex flex-col items-center gap-1 rounded-tile bg-surface p-3 text-center"
+              >
                 <Icon size={24} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
                 <span className="text-sm font-semibold text-ink">
                   {i + 1}. {h.title}

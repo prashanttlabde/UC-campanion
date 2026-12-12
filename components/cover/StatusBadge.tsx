@@ -11,7 +11,9 @@ export function CaseStatusBadge({ resolved }: { resolved: Resolved }) {
   } as const;
   const { label, Icon, cls } = map[resolved ?? "open"];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold ${cls}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold ${cls}`}
+    >
       <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
       {label}
     </span>

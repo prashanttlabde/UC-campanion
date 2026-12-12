@@ -14,7 +14,10 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
     <ol className="relative ml-2 space-y-5 border-l-2 border-line pl-5">
       {items.map((s) => (
         <li key={s.id} className="relative">
-          <span aria-hidden="true" className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full bg-primary" />
+          <span
+            aria-hidden="true"
+            className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full bg-primary"
+          />
           <p className="text-sm font-semibold text-ink">{formatDay(s.serviceDate)}</p>
           <p className="text-base">{s.workDone}</p>
           {s.parts ? <p className="text-sm text-muted">Parts: {s.parts}</p> : null}

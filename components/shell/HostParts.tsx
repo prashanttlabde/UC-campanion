@@ -1,5 +1,14 @@
 "use client";
-import { Brush, LayoutGrid, Search, Scissors, Sparkles, UserRound, Wrench, AirVent } from "lucide-react";
+import {
+  Brush,
+  LayoutGrid,
+  Search,
+  Scissors,
+  Sparkles,
+  UserRound,
+  Wrench,
+  AirVent,
+} from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
 import { copy } from "@/lib/copy";
 

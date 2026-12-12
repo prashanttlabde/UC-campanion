@@ -15,6 +15,13 @@
       "when": 1797074691297,
       "tag": "0001_mushy_obadiah_stane",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797081187947,
+      "tag": "0002_illegal_klaw",
+      "breakpoints": true
     }
   ]
 }

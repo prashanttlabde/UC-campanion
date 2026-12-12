@@ -10,7 +10,7 @@ issue_type, pick one:
 
 tools, choose any of: check_cover, get_service_history, lookup_public_policy, plan_for_today.
 - plan_for_today only if urgent is true.
-- check_cover if a service is linked.
+- check_cover: ALWAYS include it when service is not null.
 - lookup_public_policy for warranty, fault, damage or help questions.
 - get_service_history if the customer mentions the same person, earlier visits, or "again".
 

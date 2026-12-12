@@ -19,10 +19,19 @@ export function ContinuityLine({
   const [open, setOpen] = useState(false);
   return (
     <div className="flex items-start gap-2 text-sm text-body">
-      <UserRound size={20} strokeWidth={1.75} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+      <UserRound
+        size={20}
+        strokeWidth={1.75}
+        className="mt-0.5 shrink-0 text-primary"
+        aria-hidden="true"
+      />
       <p>
         {copy.cover.lastDoneBy(name)}{" "}
-        <button type="button" onClick={() => setOpen(true)} className="min-h-6 font-semibold text-primary underline">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="min-h-6 font-semibold text-primary underline"
+        >
           {copy.cover.why}
         </button>
       </p>
@@ -31,7 +40,12 @@ export function ContinuityLine({
           <p>{fact ?? copy.unknown}</p>
           {sourceUrl ? (
             <p className="text-sm">
-              <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="break-all text-primary underline">
+              <a
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="break-all text-primary underline"
+              >
                 {copy.cover.source} ↗
               </a>
             </p>

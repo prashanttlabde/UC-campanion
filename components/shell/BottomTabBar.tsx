@@ -8,9 +8,24 @@ import { copy } from "@/lib/copy";
 
 const TABS = [
   { href: "/app", label: copy.tabs.home, Icon: House, match: (p: string) => p === "/app" },
-  { href: "/app/rewards", label: copy.tabs.rewards, Icon: Gift, match: (p: string) => p.startsWith("/app/rewards") },
-  { href: "/app/products", label: copy.tabs.products, Icon: Box, match: (p: string) => p.startsWith("/app/products") },
-  { href: "/app/cover", label: copy.tabs.cover, Icon: ShieldCheck, match: (p: string) => p.startsWith("/app/cover") },
+  {
+    href: "/app/rewards",
+    label: copy.tabs.rewards,
+    Icon: Gift,
+    match: (p: string) => p.startsWith("/app/rewards"),
+  },
+  {
+    href: "/app/products",
+    label: copy.tabs.products,
+    Icon: Box,
+    match: (p: string) => p.startsWith("/app/products"),
+  },
+  {
+    href: "/app/cover",
+    label: copy.tabs.cover,
+    Icon: ShieldCheck,
+    match: (p: string) => p.startsWith("/app/cover"),
+  },
 ] as const;
 
 const VISITED_KEY = "cc_visited_cover";
@@ -68,7 +83,10 @@ export function BottomTabBar() {
                 )}
               >
                 {active ? (
-                  <span aria-hidden="true" className="absolute top-1.5 h-[3px] w-8 rounded-full bg-primary" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1.5 h-[3px] w-8 rounded-full bg-primary"
+                  />
                 ) : null}
                 {isCover && showNew && !active ? (
                   <span className="absolute top-1 rounded-full bg-attention px-1.5 text-[10px] font-bold leading-4 text-white">

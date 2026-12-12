@@ -148,7 +148,7 @@ export async function extractDraft(
           .filter(([, v]) => v === undefined)
           .map(([k]) => k),
       }),
-      maxOut: 220,
+      maxOut: 150,
       schema: LlmDraftSchema,
     });
     if (r) {

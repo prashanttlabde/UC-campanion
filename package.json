@@ -14,7 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx db/migrate.ts",
     "db:seed": "tsx db/seed/seed.ts",
-    "eval": "tsx evals/run.ts"
+    "eval": "NODE_OPTIONS=--conditions=react-server tsx evals/run.ts"
   },
   "dependencies": {
     "@neon/config": "^1.14.20",

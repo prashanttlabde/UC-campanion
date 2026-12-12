@@ -21,7 +21,13 @@ export function Stepper({
     "flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-ink disabled:opacity-50";
   return (
     <div className="flex items-center gap-2">
-      <button type="button" aria-label="Fewer days" className={btn} disabled={disabled} onClick={() => onChange(clamp(value - 1))}>
+      <button
+        type="button"
+        aria-label="Fewer days"
+        className={btn}
+        disabled={disabled}
+        onClick={() => onChange(clamp(value - 1))}
+      >
         <Minus size={20} aria-hidden="true" />
       </button>
       <input
@@ -35,7 +41,13 @@ export function Stepper({
         onChange={(e) => onChange(e.target.value === "" ? NaN : clamp(Number(e.target.value)))}
         className="min-h-11 w-20 rounded-card border border-line bg-white px-2 text-center text-base text-ink disabled:opacity-50"
       />
-      <button type="button" aria-label="More days" className={btn} disabled={disabled} onClick={() => onChange(clamp((Number.isNaN(value) ? 0 : value) + 1))}>
+      <button
+        type="button"
+        aria-label="More days"
+        className={btn}
+        disabled={disabled}
+        onClick={() => onChange(clamp((Number.isNaN(value) ? 0 : value) + 1))}
+      >
         <Plus size={20} aria-hidden="true" />
       </button>
     </div>

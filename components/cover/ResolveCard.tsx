@@ -5,7 +5,15 @@ import { Button } from "@/components/ui/Button";
 import { formatDay } from "@/lib/cover";
 import { resolveCase } from "@/lib/actions/cases";
 
-export function ResolveCard({ id, resolved, resolvedAt }: { id: string; resolved: "yes" | "partly" | "no" | null; resolvedAt: string | null }) {
+export function ResolveCard({
+  id,
+  resolved,
+  resolvedAt,
+}: {
+  id: string;
+  resolved: "yes" | "partly" | "no" | null;
+  resolvedAt: string | null;
+}) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -19,10 +27,21 @@ export function ResolveCard({ id, resolved, resolvedAt }: { id: string; resolved
     );
   }
   return (
-    <section aria-labelledby="fixed" className="space-y-3 rounded-card border border-line bg-card p-4">
-      <h2 id="fixed" className="text-base font-semibold">Did this get fixed?</h2>
+    <section
+      aria-labelledby="fixed"
+      className="space-y-3 rounded-card border border-line bg-card p-4"
+    >
+      <h2 id="fixed" className="text-base font-semibold">
+        Did this get fixed?
+      </h2>
       <div className="flex gap-2">
-        {([["yes", "Yes"], ["partly", "Partly"], ["no", "No"]] as const).map(([v, label]) => (
+        {(
+          [
+            ["yes", "Yes"],
+            ["partly", "Partly"],
+            ["no", "No"],
+          ] as const
+        ).map(([v, label]) => (
           <Button
             key={v}
             variant="secondary"
@@ -40,7 +59,11 @@ export function ResolveCard({ id, resolved, resolvedAt }: { id: string; resolved
           </Button>
         ))}
       </div>
-      {error ? <p role="alert" className="text-sm font-semibold text-attention">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm font-semibold text-attention">
+          {error}
+        </p>
+      ) : null}
     </section>
   );
 }

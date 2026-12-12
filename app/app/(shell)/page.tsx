@@ -27,9 +27,16 @@ export default async function HostHome() {
 
       <div className="space-y-6 px-4 py-6">
         <section className="flex items-start gap-3 rounded-card border border-line bg-primary-soft p-4">
-          <Sparkles size={24} strokeWidth={1.75} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+          <Sparkles
+            size={24}
+            strokeWidth={1.75}
+            className="mt-0.5 shrink-0 text-primary"
+            aria-hidden="true"
+          />
           <div className="space-y-3">
-            <p className="text-base font-semibold text-ink">New: keep your cover and home history in one place</p>
+            <p className="text-base font-semibold text-ink">
+              New: keep your cover and home history in one place
+            </p>
             <Link href="/app/cover" className={buttonClass("primary")}>
               Open My Cover
             </Link>
@@ -56,7 +63,9 @@ export default async function HostHome() {
                     className="flex min-h-14 items-center justify-between gap-3 rounded-tile border border-line bg-card p-3"
                   >
                     <span>
-                      <span className="block text-base font-semibold text-ink">{service.applianceLabel ?? "Service"}</span>
+                      <span className="block text-base font-semibold text-ink">
+                        {service.applianceLabel ?? "Service"}
+                      </span>
                       <span className="text-sm text-muted">{formatDay(service.serviceDate)}</span>
                     </span>
                     <CoverStatusBadge cover={cover} />

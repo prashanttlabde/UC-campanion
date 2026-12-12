@@ -26,10 +26,13 @@ export function FeedbackBar({ caseId }: { caseId: string }) {
     }
   }
 
-  if (state === "done") return <p className="text-base font-semibold text-ink">Thanks for letting us know.</p>;
+  if (state === "done")
+    return <p className="text-base font-semibold text-ink">Thanks for letting us know.</p>;
   return (
     <section aria-labelledby="fb" className="space-y-3 rounded-card border border-line bg-card p-4">
-      <h2 id="fb" className="text-base font-semibold">Was this the right next step?</h2>
+      <h2 id="fb" className="text-base font-semibold">
+        Was this the right next step?
+      </h2>
       {state === "reason" ? (
         <div>
           <p className="mb-2 text-sm">What was off? (optional)</p>
@@ -39,7 +42,9 @@ export function FeedbackBar({ caseId }: { caseId: string }) {
                 {label}
               </Button>
             ))}
-            <Button variant="ghost" onClick={() => setState("done")}>Skip</Button>
+            <Button variant="ghost" onClick={() => setState("done")}>
+              Skip
+            </Button>
           </div>
         </div>
       ) : (
@@ -52,7 +57,11 @@ export function FeedbackBar({ caseId }: { caseId: string }) {
           </Button>
         </div>
       )}
-      {state === "error" ? <p role="alert" className="text-sm font-semibold text-attention">Couldn&apos;t save that. Try again.</p> : null}
+      {state === "error" ? (
+        <p role="alert" className="text-sm font-semibold text-attention">
+          Couldn&apos;t save that. Try again.
+        </p>
+      ) : null}
     </section>
   );
 }
